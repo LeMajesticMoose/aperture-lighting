@@ -3,9 +3,9 @@
 
 # Aperture Lighting
 
-Place your devices on a canvas, choose a scene and bring the room together. Aperture Lighting is a Windows lighting module for Aperture, an alternative to SignalRGB powered by OpenRGB and a small set of native drivers. **v0.1.1-friend is a preview / test build:** it has not been installed on another PC yet, and hardware compatibility remains unverified there.
+Place your devices on a canvas, choose a scene and bring the room together. Aperture Lighting is a Windows lighting module for Aperture, an alternative to SignalRGB powered by OpenRGB and a small set of native drivers. **v0.1.1-preview is a preview / test build:** it has not been installed on another PC yet, and hardware compatibility remains unverified there.
 
-**Download:** [v0.1.1-friend release](https://github.com/LeMajesticMoose/aperture-lighting-friend/releases/tag/v0.1.1-friend) — portable ZIP and MSI installer. Verify them against [`SHA256SUMS.txt`](SHA256SUMS.txt) first.
+**Download:** [v0.1.1-preview release](https://github.com/LeMajesticMoose/aperture-lighting/releases/tag/v0.1.1-preview) — portable ZIP and MSI installer. Verify them against [`SHA256SUMS.txt`](SHA256SUMS.txt) first.
 
 > **Not install-tested on a second PC.** No spare machine was available, so neither the ZIP nor the MSI has been installed on any PC other than the one that built them. Expect rough edges, and please report what you find.
 
@@ -57,7 +57,7 @@ The welcome flow guides device discovery, placement and enabling.
 
 ## Quick start — portable ZIP
 
-1. Download `Aperture-Lighting-friend-portable-signed.zip` from the [release](https://github.com/LeMajesticMoose/aperture-lighting-friend/releases/tag/v0.1.1-friend). Check it against [`SHA256SUMS.txt`](SHA256SUMS.txt) (`Get-FileHash .\Aperture-Lighting-friend-portable-signed.zip`), then unzip it into a writable folder. Do not run it inside the ZIP.
+1. Download `Aperture-Lighting-portable-signed.zip` from the [release](https://github.com/LeMajesticMoose/aperture-lighting/releases/tag/v0.1.1-preview). Check it against [`SHA256SUMS.txt`](SHA256SUMS.txt) (`Get-FileHash .\Aperture-Lighting-portable-signed.zip`), then unzip it into a writable folder. Do not run it inside the ZIP.
 2. Double-click **Start-Lighting.cmd** to open the local browser interface.
 3. Follow the welcome: check hardware, choose devices, place and bind them, then enable lighting. Close competing lighting applications first, read the confirmation, tick the box and choose whether devices are released to vendor software.
 
@@ -71,7 +71,7 @@ Use the ZIP above for a first try. Settings are stored separately at `%LOCALAPPD
 
 ### MSI — interactive feature tree
 
-Download **Aperture-modular-friend.msi** from the [release](https://github.com/LeMajesticMoose/aperture-lighting-friend/releases/tag/v0.1.1-friend). Lighting is optional and off by default. On **Customize**, select **Aperture Lighting (optional)** → **Will be installed on local hard drive**, then continue. Later, use **Settings → Apps → Aperture → Modify** to add or remove the feature.
+Download **Aperture-modular.msi** from the [release](https://github.com/LeMajesticMoose/aperture-lighting/releases/tag/v0.1.1-preview). Lighting is optional and off by default. On **Customize**, select **Aperture Lighting (optional)** → **Will be installed on local hard drive**, then continue. Later, use **Settings → Apps → Aperture → Modify** to add or remove the feature.
 
 ### MSI — silent
 
@@ -80,25 +80,25 @@ Run silent installs from an elevated Administrator prompt. Run them from the fol
 Shell plus Lighting:
 
 ```powershell
-msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn
+msiexec /i Aperture-modular.msi INSTALLLEVEL=1000 /qn
 ```
 
 Equivalent all-features selection:
 
 ```powershell
-msiexec /i Aperture-modular-friend.msi ADDLOCAL=ALL /qn
+msiexec /i Aperture-modular.msi ADDLOCAL=ALL /qn
 ```
 
 Shell only:
 
 ```powershell
-msiexec /i Aperture-modular-friend.msi /qn
+msiexec /i Aperture-modular.msi /qn
 ```
 
 With an installation log:
 
 ```powershell
-msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn /l*v install.log
+msiexec /i Aperture-modular.msi INSTALLLEVEL=1000 /qn /l*v install.log
 ```
 
 **Unverified — do not rely on these:** `ADDLOCAL=LightingFeature` and `ADDLOCAL=MainProgram,LightingFeature`. Neither has been confirmed to produce a working install. Use the complete command lines above instead.
@@ -106,7 +106,7 @@ msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn /l*v install.log
 Check the MSI against [`SHA256SUMS.txt`](SHA256SUMS.txt) before installing:
 
 ```powershell
-Get-FileHash .\Aperture-modular-friend.msi
+Get-FileHash .\Aperture-modular.msi
 ```
 
 ## SmartScreen and the test certificate
