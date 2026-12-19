@@ -1,0 +1,4 @@
+2bdddf56063cf550fcdff39dfdcf38252acbeb936c2cd4b26052cbe160d30c00  Aperture-Lighting-friend-portable-signed.zip
+f1d88ac0f6536ac85e2b6ac822b49bc8ceb65078bc5157a0764abbf6fcbbd4a0  FRIEND-README.md
+a63e2b62b7e873f3ea2a3b4955f9474b1ddb27a44d5eff10249c22848f61954b  msi/Aperture-modular-friend.msi
+d164c8c7119ef11ee6f406bf50e74a6652f2efeca6e93961fec61576610974ad  SELFCHECK.ps1
