@@ -1,60 +1,177 @@
-# Aperture Lighting: quick start
+![Aperture Lighting — Your room, in sync.](docs/img/hero.png)
+![Preview build badges](docs/img/badges.svg)
 
-Aperture Lighting is a small Windows program that runs RGB scenes across your PC (keyboard, mouse, fans, RAM, motherboard strips) and shows them in a window you open in your browser. It replaces SignalRGB for a simple job: pick a scene, place your devices on a canvas, done.
+# Aperture Lighting
 
-**Read this first**
-- This is a test build signed with operator's own MooseNet test certificate, which Windows does not know. Windows may show a SmartScreen warning ("Unknown publisher"). Choose *More info > Run anyway* only if you got these files directly from operator.
-- **Lighting starts OFF.** Nothing touches your devices until you press **Enable lighting** in the window and type the confirmation. You can undo it any time (Disable, or Quit).
-- It works through **OpenRGB** for most hardware. It also talks directly to a few exact devices (Gigabyte RGB Fusion header board 048D:5711, Razer Tartarus 1532:0244, SteelSeries Apex/Rival/QcK) when it finds them.
-- Only one program should control your lights at a time. Close SignalRGB, iCUE, Razer Synapse, RGB Fusion, Armoury Crate and similar before enabling Lighting.
+Place your devices on a canvas, choose a scene and bring the room together. Aperture Lighting is a Windows lighting module for Aperture, an alternative to SignalRGB powered by OpenRGB and a small set of native drivers. **v0.1.1-friend is a preview / test build:** it has not been installed on another PC yet, and hardware compatibility remains unverified there.
 
-## Option A: portable folder (recommended for the first try)
-1. Unzip `Aperture-Lighting` anywhere you can write (for example `C:\Tools\Aperture-Lighting`). Do not run it from inside the zip.
-2. Double-click **Start-Lighting.cmd**. A window opens in your browser at `http://127.0.0.1:54236/`. That address works only on your own PC.
-3. Follow the welcome screen: (1) check hardware, (2) pick devices, (3) place them, (4) enable.
-4. Settings, layouts and logs live in `%LOCALAPPDATA%\MooseNet\Aperture\lighting`, not in the program folder.
+**Download:** [v0.1.1-friend release](https://github.com/LeMajesticMoose/aperture-lighting-friend/releases/tag/v0.1.1-friend) — portable ZIP and MSI installer. Verify them against [`SHA256SUMS.txt`](SHA256SUMS.txt) first.
 
-## Option B: the Aperture installer (MSI)
-Use `Aperture-modular-friend.msi` from this folder. It installs the Aperture desktop shell; Lighting is an **optional feature that is off by default**.
-- **Interactive (picks Lighting in the feature tree):** double-click the MSI. On the "Customize" page click **Aperture Lighting (optional)**, choose *Will be installed on local hard drive*, then Next and Install. To add or remove Lighting later use *Settings > Apps > Aperture > Modify*.
-- **Silent, shell + Lighting:** `msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn` or equivalently `msiexec /i Aperture-modular-friend.msi ADDLOCAL=ALL /qn`
-- **Silent, shell only:** `msiexec /i Aperture-modular-friend.msi /qn`
-- **With a log (send it if the install fails):** `msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn /l*v install.log`
-- **Unverified, do not rely on it:** `ADDLOCAL=LightingFeature` on its own (or `ADDLOCAL=MainProgram,LightingFeature`) has not been confirmed to give a working install. Use one of the lines above.
-- Run silent installs from an elevated (Administrator) prompt. Use the MSI from this folder only; check it against `SHA256SUMS.txt` first (`Get-FileHash .\msi\Aperture-modular-friend.msi`).
-## OpenRGB (needed for most devices)
-Lighting reads your devices through the OpenRGB SDK server (port 6742) on your PC.
-1. If this folder has an `addons\openrgb` folder: open the **Providers** tab in the Lighting window, press **Unpack OpenRGB add-on** (it checks the file's SHA-256 first), then **Start OpenRGB server**. Each button asks you first. Lighting never downloads or starts anything on its own.
-2. Otherwise install OpenRGB yourself (openrgb.org, the portable zip), open it, go to the **SDK Server** tab and press **Start Server**.
-3. In Lighting, Providers tab, press **Scan OpenRGB**. Some motherboards and RAM only appear when OpenRGB is run **as administrator** (right-click, Run as administrator).
+> **Not install-tested on a second PC.** No spare machine was available, so neither the ZIP nor the MSI has been installed on any PC other than the one that built them. Expect rough edges, and please report what you find.
 
-## Enable lighting
-1. Close other RGB programs (see above).
-2. Place your devices (Placement tab: *Add device* detects through OpenRGB or lets you pick a type; drag to arrange; bind each device to a provider output; **Save layout**).
-3. Press **Enable lighting** (top right), read the box, tick the checkbox, type `ENABLE LIGHTING`, confirm. Choose whether, when you disable or quit, devices go back to their vendor software ("Release to vendor", on by default).
-4. Pick a scene on the Scenes tab and press Apply. Brightness is there too. **Identify** on a device flashes it so you know which is which.
+![Features](docs/img/section-features.svg)
 
-## Scenes
-Built-in scenes plus the ones in the `scenes` folder. On the Scenes tab, **Export scene** saves the selected scene as a small `.json` file and **Import scene...** adds one from a file (it must use an animation Lighting already has; built-in names cannot be overwritten).
+## Built around your setup
 
-## Start with Windows (optional)
-Providers tab > Setup > **Start with Windows**. Off by default. It adds one entry for your user only; turn it off the same way. Lighting still starts disabled.
+| Placement canvas | Scene catalog | Providers | Safe by default |
+| --- | --- | --- | --- |
+| Arrange device objects, bind provider outputs and save a room layout. | Pick an animation, adjust brightness, and import or export scene JSON. Imports must use an existing animation; built-in names cannot be overwritten. | Use OpenRGB or the exact native devices listed below. | Starts **off**. Enabling requires pressing **Enable lighting** and ticking a confirmation box. Disable or quit to release devices to vendor software; release is on by default. |
 
-## Quit
-Providers tab > Setup > **Quit**, or double-click **Quit-Lighting.cmd**. Devices go back to vendor software (unless you changed that).
+![Gallery](docs/img/section-gallery.svg)
 
-## Troubleshooting
-- **No devices found / OpenRGB not reachable:** start the OpenRGB SDK server (above), then Scan. Run `SELFCHECK.ps1` to see what Lighting sees.
-- **Some lights stay on the old colour or flicker:** another program is controlling them. Quit it, or turn that provider off in Providers > Disable.
-- **Window does not open:** Start-Lighting.cmd opens `http://127.0.0.1:54236/`. If another program uses that port, edit `ui_port=` in `%LOCALAPPDATA%\MooseNet\Aperture\lighting\state\light.txt` and start again.
-- **Provider shows an error:** Providers tab > Retry (works while lighting is enabled) or Disable.
-- **Antivirus complains:** the engine talks to USB devices and is unsigned. Ask operator for the signed build.
-- RAM and GPU control are optional, off by default and unverified on other people's hardware. Do not turn them on unless operator asks.
+## A look around
 
-## Self-check and bug reports
-Right-click `SELFCHECK.ps1` > Run with PowerShell (or `powershell -NoProfile -ExecutionPolicy Bypass -File .\SELFCHECK.ps1`). It checks Windows, admin, OpenRGB, the port, your settings folder and which RGB programs are running, changes nothing, and leaves `AperturLighting-support-<date>.zip` on your Desktop with your user and PC name masked. Send that zip to operator with a sentence on what you did and what you expected.
+### Place devices
+![Placement canvas](docs/img/01-placement.png)
+Arrange devices, preview the effect field and save your layout. The supplied preview screenshot shows lighting off.
+
+### Inspect devices
+![Device objects](docs/img/02-devices.png)
+Review device objects and their output bindings.
+
+### Manage providers
+![Providers](docs/img/03-providers.png)
+Inspect providers before enabling control.
+
+![Provider setup](docs/img/04-providers-setup.png)
+Cropped setup view: optional startup behaviour and quitting. Starting with Windows is off by default; lighting still starts disabled.
+
+### Choose a scene
+![Scene catalog](docs/img/05-scenes.png)
+Browse scenes and import or export their JSON definitions.
+
+![Scene details](docs/img/06-scene-detail.png)
+Review the selected scene and its settings.
+
+### Confirm control
+![Enable dialog](docs/img/07-enable-dialog.png)
+Review device control and the release-to-vendor setting, then tick the confirmation box to enable the button.
+
+![OpenRGB help](docs/img/08-openrgb-help.png)
+Cropped provider-help instructions explain the OpenRGB SDK server connection.
+
+![Welcome](docs/img/09-welcome.png)
+The welcome flow guides device discovery, placement and enabling.
+
+![Quick start](docs/img/section-start.svg)
+
+## Quick start — portable ZIP
+
+1. Download `Aperture-Lighting-friend-portable-signed.zip` from the [release](https://github.com/LeMajesticMoose/aperture-lighting-friend/releases/tag/v0.1.1-friend). Check it against [`SHA256SUMS.txt`](SHA256SUMS.txt) (`Get-FileHash .\Aperture-Lighting-friend-portable-signed.zip`), then unzip it into a writable folder. Do not run it inside the ZIP.
+2. Double-click **Start-Lighting.cmd** to open the local browser interface.
+3. Follow the welcome: check hardware, choose devices, place and bind them, then enable lighting. Close competing lighting applications first, read the confirmation, tick the box and choose whether devices are released to vendor software.
+
+Nothing controls devices before you enable lighting. Keep **Release to vendor software** selected if you want vendor applications to regain control on disable or quit.
+
+## Install options
+
+### Portable
+
+Use the ZIP above for a first try. Settings are stored separately at `%LOCALAPPDATA%\MooseNet\Aperture\lighting`.
+
+### MSI — interactive feature tree
+
+Download **Aperture-modular-friend.msi** from the [release](https://github.com/LeMajesticMoose/aperture-lighting-friend/releases/tag/v0.1.1-friend). Lighting is optional and off by default. On **Customize**, select **Aperture Lighting (optional)** → **Will be installed on local hard drive**, then continue. Later, use **Settings → Apps → Aperture → Modify** to add or remove the feature.
+
+### MSI — silent
+
+Run silent installs from an elevated Administrator prompt. Run them from the folder holding the downloaded MSI:
+
+Shell plus Lighting:
+
+```powershell
+msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn
+```
+
+Equivalent all-features selection:
+
+```powershell
+msiexec /i Aperture-modular-friend.msi ADDLOCAL=ALL /qn
+```
+
+Shell only:
+
+```powershell
+msiexec /i Aperture-modular-friend.msi /qn
+```
+
+With an installation log:
+
+```powershell
+msiexec /i Aperture-modular-friend.msi INSTALLLEVEL=1000 /qn /l*v install.log
+```
+
+**Unverified — do not rely on these:** `ADDLOCAL=LightingFeature` and `ADDLOCAL=MainProgram,LightingFeature`. Neither has been confirmed to produce a working install. Use the complete command lines above instead.
+
+Check the MSI against [`SHA256SUMS.txt`](SHA256SUMS.txt) before installing:
+
+```powershell
+Get-FileHash .\Aperture-modular-friend.msi
+```
+
+## SmartScreen and the test certificate
+
+This preview is signed with a **self-made test certificate** that Windows does not trust. Windows may show **Unknown publisher** or a SmartScreen warning. Proceed only when you trust the source and have verified the supplied files. A test signature is not a compatibility or security certification. If security software reports a problem, stop and report it with the build version.
+
+![Hardware](docs/img/section-hardware.svg)
+
+## Hardware support and limits
+
+Aperture Lighting **works with hardware OpenRGB supports**; this preview has not established compatibility on other PCs. OpenRGB handles most device discovery through its local SDK server. Use **Providers → Unpack OpenRGB add-on** if the bundle is present, then **Start OpenRGB server**; both actions ask first. Otherwise obtain OpenRGB separately and start its SDK server. Scan again in Providers. OpenRGB may need Administrator privileges for some motherboard or RAM devices.
+
+Native drivers are limited to these exact entries in the supplied build notes:
+
+| Native entry | Identifier / scope |
+| --- | --- |
+| Gigabyte RGB Fusion header board | `048D:5711` |
+| Razer Tartarus | `1532:0244` |
+| SteelSeries | Apex / Rival / QcK entries listed by the build; other models are unverified |
+
+RAM and GPU control are **optional, off by default and unverified on other hardware**. Leave them off unless you are specifically testing that support. Only one application should control the same lights at a time; close competing vendor lighting applications before enabling.
+
+## Troubleshooting and self-check
+
+| Symptom | Next step |
+| --- | --- |
+| No devices or no OpenRGB connection | Start the OpenRGB SDK server, then scan again. |
+| Old colours or flicker | Check for another lighting application controlling the same device. Quit it or disable that provider. |
+| Browser interface does not open | Run Start-Lighting.cmd again. Check for a local port conflict with SELFCHECK.ps1. |
+| A provider reports an error | Use Providers → Retry while enabled, or Disable. |
+| Installation fails | Use the logged MSI command above and include the resulting install log in a private report. |
+
+Run the supplied **SELFCHECK.ps1** with PowerShell:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\SELFCHECK.ps1
+```
+
+It checks Windows and PowerShell, Administrator status, package checksums and engine signature, the local UI port, OpenRGB reachability, competing lighting applications, recognised USB vendor categories and settings-folder access. It writes a temporary settings-folder probe and creates a support ZIP; it is diagnostic, not a completely write-free operation.
+
+The support ZIP contains a self-check report and, when present, lighting state/status, the layout and the lighting log. The script masks the user-profile path, user name and PC name. **Review the ZIP before sharing**: masking those fields does not guarantee every possible personal detail is removed. Share it privately with whoever sent you the link, not in a public issue.
 
 ## Uninstall
-- **Portable:** run `Uninstall-Lighting.ps1` (right-click > Run with PowerShell), then delete the folder. Your settings are kept in `%LOCALAPPDATA%\MooseNet\Aperture\lighting` unless you run it with `-RemoveSettings`.
-- **MSI:** Settings > Apps > Aperture > Uninstall. Settings are kept the same way.
-- Either way, turn off *Start with Windows* first or run the portable uninstaller, which removes that entry.
+
+Turn off **Start with Windows** first. For the portable build, run the supplied **Uninstall-Lighting.ps1**, then remove the extracted program folder. Settings are kept unless you explicitly use `-RemoveSettings`. For MSI, use **Settings → Apps → Aperture → Uninstall**; settings are also retained separately.
+
+## Bug reports
+
+Include the preview version, Windows version, the device model, provider, steps, expected result and observed result. State whether lighting was enabled and whether another lighting application was running. Avoid posting serial numbers, personal paths or unreviewed logs. Send the reviewed support ZIP privately when requested.
+
+![Licences](docs/img/section-licences.svg)
+
+## Third-party licences
+
+| Component | Licence | Distribution note |
+| --- | --- | --- |
+| OpenRGB | GPL-2.0 | Bundled as an unmodified portable ZIP. Its source code is published by the OpenRGB project at <https://gitlab.com/CalcProgrammer1/OpenRGB>. |
+| HidSharp | Apache-2.0 | Retain its supplied licence and notices. |
+| Inter | SIL Open Font License 1.1 | Local typeface used by the interface and design assets. |
+| JetBrains Mono | SIL Open Font License 1.1 | Local monospace typeface used by the interface and design assets. |
+
+Bundled OpenRGB archive: `OpenRGB_1.1_Windows_64.zip`.
+
+```text
+SHA-256 63291726c6fc84eb479ef2ee752e97e1187f6ce9c49fd27eee40ded588a8172a
+```
+
+This checksum identifies the supplied add-on archive. It is not a promise of hardware compatibility.
